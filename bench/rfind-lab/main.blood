@@ -1,0 +1,31 @@
+namespace bench.rfind_lab
+
+@inline(never)
+priv fn measure(hay: [u8], needle: [u8], rounds: u64, name: str) -> u64 needs { std.sys.Clock, std.sys.Stdio } {
+    let checksum: u64 = 0
+    let before = std.sys.Clock.now()
+    for i in 0..rounds {
+        let end = hay.len() - i % 8u64
+        let hit = std.bytes.rfind(hay[0..end], needle) ?? end
+        checksum += hit
+    }
+    let after = std.sys.Clock.now()
+    std.sys.Stdio.eprintln("${name},${after - before},${checksum}")
+    checksum
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.SystemStdio, std.sys.Clock.Live } {
+        let hay = Vec.filled<u8>(131072u64, 97u8)
+        let needle = Vec.filled<u8>(16384u64, 97u8)
+        needle[8192u64] = 98u8
+        let miss = measure(hay.view_of(), needle.view_of(), 16u64, "periodic_miss")
+        if miss != 2097096u64 { return 1u8 }
+        for i in 0..needle.len() { hay[1024u64 + i] = needle[i] }
+        let hit = measure(hay.view_of(), needle.view_of(), 16u64, "periodic_hit")
+        if hit != 16384u64 { return 2u8 }
+        let fast = measure(hay.view_of(), b"aaaa", 200000u64, "common_short_hit")
+        if fast != 26212900000u64 { return 3u8 }
+        0u8
+    }
+}

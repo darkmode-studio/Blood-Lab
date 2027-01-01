@@ -1,0 +1,278 @@
+{
+  "cpu": 0,
+  "trials": {
+    "before": [
+      {
+        "periodic_miss": {
+          "ns": 339386224,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 321987633,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 2272552,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 343741297,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 329448406,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3423169,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 360585870,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 336378571,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3353749,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 474925709,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 428668655,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3541761,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 355523081,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 336593602,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3703291,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 439425105,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 524740200,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3751471,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 532792535,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 409514334,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3591101,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 959375241,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 606132051,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 4076829,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 381571115,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 569231967,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 5032251,
+          "checksum": 26212900000
+        }
+      }
+    ],
+    "after": [
+      {
+        "periodic_miss": {
+          "ns": 10338032,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 7972329,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 2974522,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 9830201,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 8210583,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3493220,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 21834267,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 16573571,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 4614181,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 9622118,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 10280728,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 4246966,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 9446560,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 8554876,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3485845,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 6328190,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 16242423,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 6490373,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 15217440,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 9615816,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3978885,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 29842363,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 22359849,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 3618252,
+          "checksum": 26212900000
+        }
+      },
+      {
+        "periodic_miss": {
+          "ns": 28941702,
+          "checksum": 2097096
+        },
+        "periodic_hit": {
+          "ns": 13542589,
+          "checksum": 16384
+        },
+        "common_short_hit": {
+          "ns": 2512188,
+          "checksum": 26212900000
+        }
+      }
+    ]
+  },
+  "median": {
+    "periodic_miss": {
+      "before": 381571115,
+      "after": 10338032,
+      "speedup": 36.90945384963018
+    },
+    "periodic_hit": {
+      "before": 409514334,
+      "after": 10280728,
+      "speedup": 39.83320383537041
+    },
+    "common_short_hit": {
+      "before": 3591101,
+      "after": 3618252,
+      "speedup": 0.9924961003268982
+    }
+  }
+}

@@ -2193,9 +2193,48 @@ pub fn std.bytes.rfind_byte(d: [u8], c: u8) -> Option<u64> {
     .None
 }
 
+/// Linear-time reversed-KMP fallback for [[std.bytes.rfind]] and [[std.text.rfind]] once the endpoint-filtered SIMD scan
+/// hits repeated full-match rejections on periodic inputs. Searches for the last match starting
+/// strictly before `before_start`.
+@cold
+priv fn rfind_kmp_rev(sb: [u8], nb: [u8], before_start: u64) -> Option<u64> {
+    let m: u64 = nb.len;
+    if before_start == 0u64 || m == 0u64 { return .None }
+    let hi: u64 = before_start + m - 1u64;
+    if hi < m || hi > sb.len { return .None }
+    let lps: Vec<u64> = Vec.filled<u64>(m, 0u64);
+    let len: u64 = 0u64;
+    let k: u64 = 1u64;
+    while k < m {
+        let rk: u8 = nb[m - 1u64 - k];
+        while len > 0u64 && nb[m - 1u64 - len] != rk {
+            len = lps[len - 1u64];
+        }
+        if nb[m - 1u64 - len] == rk { len += 1u64 }
+        lps[k] = len;
+        k += 1u64;
+    }
+    let j: u64 = 0u64;
+    let i: u64 = hi;
+    while i > 0u64 {
+        i -= 1u64;
+        let c: u8 = sb[i];
+        while j > 0u64 && nb[m - 1u64 - j] != c {
+            j = lps[j - 1u64];
+        }
+        if nb[m - 1u64 - j] == c {
+            j += 1u64;
+            if j == m { return .Some(i) }
+        }
+    }
+    .None
+}
+
 /// Last starting offset of `needle` in `d`, or `None` on a miss; an empty `needle` returns
 /// `Some(d.len())` (matching [[std.text.rfind]]). Slice `d[lo..hi]` to bound the search window and
 /// add `lo` to a returned offset. Uses [[std.bytes.rfind_byte]] for the reverse SIMD scan.
+/// On long needles with repeated matching-endpoint rejections, switches to linear-time
+/// reversed KMP instead of repeatedly comparing the same long prefix.
 pub fn std.bytes.rfind(d: [u8], needle: [u8]) -> Option<u64> {
     let m: u64 = needle.len()
     let n: u64 = d.len()
@@ -2210,10 +2249,17 @@ pub fn std.bytes.rfind(d: [u8], needle: [u8]) -> Option<u64> {
         let tail_off: u64 = m - 1
         let last_b: u8 = needle[tail_off]
         let lim: u64 = n - m + 1
+        let rejects: u64 = 0
         loop {
             let .Some(at) = std.bytes.rfind_byte(d[0..lim], first) else { break .None }
-            if d[at + tail_off] == last_b && std.bytes.eq(d[at..at + m], needle) {
-                break .Some(at)
+            if d[at + tail_off] == last_b {
+                if std.bytes.eq(d[at..at + m], needle) { break .Some(at) }
+                // Match the text search's bounded speculative scan for long needles.
+                // The fallback searches only starts strictly before the rejected one.
+                if m >= 16u64 {
+                    rejects += 1u64
+                    if rejects >= 16u64 { break rfind_kmp_rev(d, needle, at) }
+                }
             }
             if at == 0 { break .None }
             lim = at

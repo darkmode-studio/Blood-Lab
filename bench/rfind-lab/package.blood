@@ -1,0 +1,6 @@
+Package {
+    name: "rfind-lab"
+    src: "."
+    entry: "bench.rfind_lab.main"
+    caps: [.Stdio, .Clock]
+}
