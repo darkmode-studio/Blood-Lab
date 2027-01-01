@@ -1,0 +1,67 @@
+name: Blood-Lab native compiler verification
+on:
+  push:
+    branches: [darkmode/experimental]
+    paths:
+      - '.github/workflows/blood-lab-verify.yml'
+      - 'compiler/**'
+      - 'std/**'
+      - 'bench/lexer-lab/**'
+      - 'workspace.blood'
+permissions:
+  contents: read
+concurrency:
+  group: blood-lab-native-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build-smoke:
+    if: github.repository == 'darkmode-studio/Blood-Lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Install pinned seed and prepare isolated compiler build
+        shell: bash
+        run: |
+          set -euo pipefail
+          seed="$RUNNER_TEMP/blood-lab-seed"
+          mkdir -p "$seed"
+          curl --fail --location --retry 2 -o "$seed/seed.tar.gz" https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $seed/seed.tar.gz" | sha256sum -c
+          tar -xzf "$seed/seed.tar.gz" -C "$seed"
+          "$seed/blood" --version
+          clang --version
+          free -h
+          df -h .
+          sh tools/stage-bootstrap-ws.sh "$RUNNER_TEMP/blood-lab-bootstrap"
+      - name: Build the complete compiler from the experimental source
+        shell: bash
+        env:
+          BLOOD_TOOLCHAIN: local
+          BLOOD_JOBS: '2'
+          BLOOD_THREADS: '2'
+          BLOOD_STD_STORE: '0'
+          BLOOD_CALLS: 'off'
+          BLOOD_OBJ_CACHE: '0'
+        run: |
+          set -euo pipefail
+          export BLOOD_CACHE_DIR="$RUNNER_TEMP/blood-lab-build-cache"
+          cd "$RUNNER_TEMP/blood-lab-bootstrap"
+          /usr/bin/time -v "$RUNNER_TEMP/blood-lab-seed/blood" build --release --opt 2 blood.drive.main -o "$RUNNER_TEMP/blood-lab-compiler"
+          "$RUNNER_TEMP/blood-lab-compiler" --version
+      - name: Smoke-test the newly built compiler and both improvements
+        shell: bash
+        env:
+          BLOOD_TOOLCHAIN: local
+          BLOOD_JOBS: '2'
+          BLOOD_STD_STORE: '0'
+          BLOOD_NO_VERDICT_CACHE: '1'
+        run: |
+          set -euo pipefail
+          export BLOOD_CACHE_DIR="$RUNNER_TEMP/blood-lab-smoke-cache"
+          "$RUNNER_TEMP/blood-lab-compiler" check compiler/syntax/parse/lex.blood
+          "$RUNNER_TEMP/blood-lab-compiler" build --release --opt 3 bench.rfind_lab.main -o "$RUNNER_TEMP/blood-lab-rfind"
+          "$RUNNER_TEMP/blood-lab-rfind"
+          echo 'Full compiler build and native smoke test passed.' >> "$GITHUB_STEP_SUMMARY"
