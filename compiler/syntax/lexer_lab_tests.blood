@@ -1,0 +1,63 @@
+namespace blood;
+
+test "lexer lab bounds token capacity for large sparse source" {
+    let comment = "// ordinary comment without any tokens.\n".repeat(20000u64)
+    let literal = "x".repeat(1048576u64)
+    let s = "${comment}fn f() {}"
+    let ts = parse_lex_for_parse(s)?
+    assert ts.len() == 7u64 && ts[1u64].text == "f"
+    assert ts[0u64].span.lo == comment.len().to_u32()
+    assert ts[6u64].kind is Tok.End && ts[6u64].span.hi == s.len().to_u32()
+    let trailing = parse_lex_for_parse("fn f() {}\n${comment}")?
+    assert trailing.len() == 7u64
+    let only = parse_lex(comment)?
+    assert only.len() == 1u64 && only[0u64].kind is Tok.End
+    let quoted = parse_lex("\"${literal}\"")?
+    assert quoted.len() == 2u64 && quoted[0u64].kind is Tok.Quoted
+    assert quoted[0u64].text.len() == literal.len() + 2u64
+    if std.perf.steps() == 0u64 {
+        let cap = Vec.with_capacity<LexToken>(8192u64).cap()
+        assert ts.cap() <= cap && trailing.cap() <= cap
+        assert only.cap() <= cap && quoted.cap() <= cap
+    }
+}
+
+test "lexer lab growth boundary preserves dense token offsets and spellings" {
+    for count in [8191u64, 8192u64, 8193u64, 20000u64] {
+        let s = "x ".repeat(count)
+        let ts = parse_lex_for_parse(s)?
+        assert ts.len() == count + 1u64
+        for i in 0u64..count {
+            assert ts[i].kind is Tok.Word && ts[i].text == "x"
+            assert ts[i].span.lo == (i * 2u64).to_u32()
+            assert ts[i].span.hi == (i * 2u64 + 1u64).to_u32()
+            assert !ts[i].newline
+        }
+        assert ts[count].kind is Tok.End && ts[count].span.lo == s.len().to_u32()
+    }
+}
+
+test "lexer lab preserves reused capacity and doc binding" {
+    let docs: Vec<SurfaceDoc> = []
+    let toks: Vec<LexToken> = []
+    let dense = "x ".repeat(20000u64)
+    lex_for_parse_docs_into(dense, false, mut docs, mut toks)?
+    let cap = toks.cap()
+    let comment = "// ordinary comment\n".repeat(20000u64)
+    let src = "${comment}/// doc\nfn f() {}"
+    lex_for_parse_docs_into(src, false, mut docs, mut toks)?
+    assert toks.len() == 7u64 && toks[1u64].text == "f"
+    assert docs.len() == 1u64 && docs[0u64].text == ""
+    assert docs[0u64].span.lo == comment.len().to_u32()
+    assert docs[0u64].target == toks[0u64].span.lo
+    if std.perf.steps() == 0u64 { assert toks.cap() == cap }
+}
+
+test "lexer lab reports errors after adaptive reservation point" {
+    let good = "x ".repeat(20000u64)
+    let bad = "${good}`"
+    assert try { parse_lex(bad)?; false } catch { Rejected { diags } =>
+        diags.len() == 1u64 && diags[0u64].code is Code.Syntax
+            && parse_offset(diags[0u64]) == good.len().to_u32()
+    }
+}

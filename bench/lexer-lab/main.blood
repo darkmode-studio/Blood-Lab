@@ -1,0 +1,55 @@
+namespace bench.lexer_lab
+
+priv fn checksum(ts: Vec<blood.LexToken>) -> u64 {
+    let sum: u64 = 0
+    for i in 0u64..ts.len() {
+        let t = ts[i]
+        sum += t.span.lo.to_u64() + t.span.hi.to_u64() + t.text.len() + (if t.newline { 1u64 } else { 0u64 })
+    }
+    sum
+}
+
+@inline(never)
+priv fn measure(src: str, rounds: u64, label: str) -> bool needs { std.sys.Stdio } {
+    let result = try {
+        let sum: u64 = 0
+        let cap: u64 = 0
+        let count: u64 = 0
+        let alloc0 = std.perf.heap_allocs()
+        let bytes0 = std.perf.heap_bytes()
+        let t0 = std.perf.now_ns()
+        for _i in 0u64..rounds {
+            let ts = blood.parse_lex_for_parse(src)?
+            cap = ts.cap()
+            count = ts.len()
+            sum += checksum(ts)
+        }
+        let elapsed = std.perf.now_ns() - t0
+        let allocs = std.perf.heap_allocs() - alloc0
+        let bytes = std.perf.heap_bytes() - bytes0
+        std.sys.Stdio.eprintln("${label},${elapsed},${sum},${count},${cap},${allocs},${bytes}")
+        true
+    } catch { blood.Rejected { .. } => false }
+    result
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.SystemStdio, std.sys.SystemFs } {
+        let ordinary = std.sys.Fs.read_text("lexer-input.blood") ?? ""
+        if ordinary.len() == 0u64 { return 1u8 }
+        let small = "fn f(x: u64) -> u64 { x + 1u64 }\n".repeat(64u64)
+        let dense = "fn f(x: u64) -> u64 { x + 1u64 }\n".repeat(10000u64)
+        let comment = "// a long ordinary comment line with no lexer tokens.\n".repeat(20000u64)
+        let sparse = "${comment}fn f() {}"
+        let trailing = "fn f() {}\n${comment}"
+        let body = "x".repeat(1048576u64)
+        let literal = "fn f() -> str { \"${body}\" }"
+        if !measure(ordinary, 30u64, "real_lexer_source") { return 2u8 }
+        if !measure(small, 500u64, "small_dense") { return 3u8 }
+        if !measure(dense, 20u64, "large_dense") { return 4u8 }
+        if !measure(sparse, 30u64, "leading_comments") { return 5u8 }
+        if !measure(trailing, 30u64, "trailing_comments") { return 6u8 }
+        if !measure(literal, 20u64, "large_literal") { return 7u8 }
+        0u8
+    }
+}

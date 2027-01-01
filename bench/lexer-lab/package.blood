@@ -1,0 +1,7 @@
+Package {
+    name: "lexer-lab"
+    src: "."
+    entry: "bench.lexer_lab.main"
+    deps: [Dep { name: "blood.syntax", caps: [] }, Dep { name: "blood.ir", caps: [] }]
+    caps: [.Stdio, .Fs]
+}

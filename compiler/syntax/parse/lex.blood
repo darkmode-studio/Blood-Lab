@@ -204,7 +204,10 @@ priv fn lex_stream_into(src: str, keep_punct: bool, route_docs: bool, keep_doc_t
     let bytes: [u8] = src
     try { std.bytes.validate_utf8(bytes)? } catch { std.Malformed { at } => fail parse_gap(at.to_u32(), "invalid UTF-8 byte sequence") }
     let n = bytes.len
-    let need: u64 = n / 3u64 + 16u64
+    // Byte length badly overestimates token count for long comments, doc lines and
+    // literals. Bound the initial speculation, then size dense streams from actual
+    // token density. A reused caller-owned buffer keeps its existing capacity.
+    let need: u64 = std.num.min(n / 3u64 + 16u64, 8192u64)
     if out.cap() < need { out.reserve(need) }
     let prev: u64 = match shebang { ShebangMode.Allow => lex_script_start(bytes), ShebangMode.Forbid => 0u64 }
     let num_ctx: NumberContext = .Plain
@@ -235,6 +238,13 @@ priv fn lex_stream_into(src: str, keep_punct: bool, route_docs: bool, keep_doc_t
         if has_pending {
             pending_start = lex_doc_bind(mut docs, pending_start, sp.lo)
             has_pending = false
+        }
+        if out.len() == 8192u64 {
+            // Only sample once, after enough real tokens to make extrapolation useful.
+            // Source length is bounded to u32.MAX, so n * 8192 cannot wrap.
+            let estimate = n * 8192u64 / hi
+            let target = std.num.min(estimate + estimate / 8u64 + 16u64, 262144u64)
+            if target > out.cap() { out.reserve(target - out.len()) }
         }
         out.push(LexToken { text, kind, newline, span: sp })
         num_ctx = match kind {

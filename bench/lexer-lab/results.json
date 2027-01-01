@@ -1,0 +1,1209 @@
+{
+  "source": "45fc594070fcb69edac710ec90a105c7c2f00c36",
+  "fixture_sha256": "fb83aa5b6fdb248c49f489c4b15b5b3658bfa67aacaea313d0593544f27003cf",
+  "cpu": 0,
+  "trials": {
+    "before": [
+      {
+        "real_lexer_source": {
+          "ns": 11722438,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 13631510,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 107627156,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 15469149,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 12219464,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2463277,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 7440736,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 8261979,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 93585870,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 15363742,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 15735597,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2494095,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 11331828,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 16214290,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 100970596,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 17003312,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 15197051,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2575447,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 8073976,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 10318697,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 92479935,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 14100916,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 14313873,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 3247939,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 11057887,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 11123211,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 109661535,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 15516338,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 14857447,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2445694,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 12655541,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 20968096,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 167123509,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 13775008,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 12907188,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2902477,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 16754399,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 22438226,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 100062070,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 14388723,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 15069451,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2542916,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 12207693,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 24134821,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 94568707,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 11473355,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 9748012,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2473847,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 6717753,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 13723721,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 96096399,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 14850275,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 14833904,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2398436,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 12773528,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 14988142,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 113888862,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 13626062,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 27567859,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 3844405,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 9498256,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 12879,
+          "allocations": 4800,
+          "heap_bytes": 15858720
+        },
+        "small_dense": {
+          "ns": 12219885,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 100524980,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 262144,
+          "allocations": 60,
+          "heap_bytes": 402586080
+        },
+        "leading_comments": {
+          "ns": 15077588,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "trailing_comments": {
+          "ns": 14320254,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 360019,
+          "allocations": 30,
+          "heap_bytes": 432023040
+        },
+        "large_literal": {
+          "ns": 2567031,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 349548,
+          "allocations": 40,
+          "heap_bytes": 321581760
+        }
+      }
+    ],
+    "after": [
+      {
+        "real_lexer_source": {
+          "ns": 10352160,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 15166985,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 91092009,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 13931319,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 13802680,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2342953,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 10510535,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 15990613,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 93332662,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 13994027,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 14010237,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2259076,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 8442655,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 10900777,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 76602714,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 14675398,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 10603078,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2205316,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 5698525,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 8935656,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 56902494,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 10137219,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 14205502,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2596185,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 13712040,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 14600368,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 95753629,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 22911960,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 25648195,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2641990,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 6551547,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 8460029,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 62196454,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 14528103,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 20456197,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 35339191,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 6473832,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 8632300,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 124290333,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 12910324,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 13859766,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2569104,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 10232446,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 15173978,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 93328263,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 14013693,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 14778640,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2706281,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 10415498,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 16143457,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 96343822,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 14808898,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 13307155,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2466703,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 10545650,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 15523140,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 90900603,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 14349849,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 14019053,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2404888,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      },
+      {
+        "real_lexer_source": {
+          "ns": 10163759,
+          "checksum": 9222066990,
+          "tokens": 7419,
+          "capacity": 8192,
+          "allocations": 4800,
+          "heap_bytes": 10234320
+        },
+        "small_dense": {
+          "ns": 15163990,
+          "checksum": 946784000,
+          "tokens": 897,
+          "capacity": 1024,
+          "allocations": 1000,
+          "heap_bytes": 34888000
+        },
+        "large_dense": {
+          "ns": 96948988,
+          "checksum": 924003800000,
+          "tokens": 140001,
+          "capacity": 157512,
+          "allocations": 40,
+          "heap_bytes": 132563520
+        },
+        "leading_comments": {
+          "ns": 13858323,
+          "checksum": 453602430,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "trailing_comments": {
+          "ns": 13765960,
+          "checksum": 64802490,
+          "tokens": 7,
+          "capacity": 8192,
+          "allocations": 30,
+          "heap_bytes": 9830640
+        },
+        "large_literal": {
+          "ns": 2451495,
+          "checksum": 125833440,
+          "tokens": 10,
+          "capacity": 8192,
+          "allocations": 40,
+          "heap_bytes": 48496960
+        }
+      }
+    ]
+  },
+  "median": {
+    "real_lexer_source": {
+      "before": {
+        "ns": 11331828,
+        "capacity": 12879,
+        "allocations": 4800,
+        "heap_bytes": 15858720
+      },
+      "after": {
+        "ns": 10232446,
+        "capacity": 8192,
+        "allocations": 4800,
+        "heap_bytes": 10234320
+      },
+      "speed_ratio": 1.1074407819987517,
+      "heap_reduction_pct": 35.46566179363783
+    },
+    "small_dense": {
+      "before": {
+        "ns": 13723721,
+        "capacity": 1024,
+        "allocations": 1000,
+        "heap_bytes": 34888000
+      },
+      "after": {
+        "ns": 15163990,
+        "capacity": 1024,
+        "allocations": 1000,
+        "heap_bytes": 34888000
+      },
+      "speed_ratio": 0.905020446465607,
+      "heap_reduction_pct": 0.0
+    },
+    "large_dense": {
+      "before": {
+        "ns": 100524980,
+        "capacity": 262144,
+        "allocations": 60,
+        "heap_bytes": 402586080
+      },
+      "after": {
+        "ns": 93328263,
+        "capacity": 157512,
+        "allocations": 40,
+        "heap_bytes": 132563520
+      },
+      "speed_ratio": 1.0771118712452625,
+      "heap_reduction_pct": 67.07200606637964
+    },
+    "leading_comments": {
+      "before": {
+        "ns": 14850275,
+        "capacity": 360019,
+        "allocations": 30,
+        "heap_bytes": 432023040
+      },
+      "after": {
+        "ns": 14013693,
+        "capacity": 8192,
+        "allocations": 30,
+        "heap_bytes": 9830640
+      },
+      "speed_ratio": 1.0596974687543106,
+      "heap_reduction_pct": 97.72451024834231
+    },
+    "trailing_comments": {
+      "before": {
+        "ns": 14833904,
+        "capacity": 360019,
+        "allocations": 30,
+        "heap_bytes": 432023040
+      },
+      "after": {
+        "ns": 14010237,
+        "capacity": 8192,
+        "allocations": 30,
+        "heap_bytes": 9830640
+      },
+      "speed_ratio": 1.0587903687853388,
+      "heap_reduction_pct": 97.72451024834231
+    },
+    "large_literal": {
+      "before": {
+        "ns": 2542916,
+        "capacity": 349548,
+        "allocations": 40,
+        "heap_bytes": 321581760
+      },
+      "after": {
+        "ns": 2466703,
+        "capacity": 8192,
+        "allocations": 40,
+        "heap_bytes": 48496960
+      },
+      "speed_ratio": 1.0308967070620176,
+      "heap_reduction_pct": 84.91924417603785
+    }
+  }
+}
